@@ -178,7 +178,7 @@ class ConvertToXIOS(ugants.abc.Application):
         """
         fill_values_lookup = {
             np.dtype("float32"): -np.float32(32768 * 32768),
-            np.dtype("float64"): np.nan_to_num(np.NINF),
+            np.dtype("float64"): np.nan_to_num(-np.inf),
         }
         fill_values = []
         unrecognised = []
