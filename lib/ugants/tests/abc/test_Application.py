@@ -13,7 +13,7 @@ from unittest import mock
 
 import pytest
 from iris.cube import CubeList
-from iris.experimental.ugrid import Mesh
+from iris.mesh import MeshXY as Mesh
 from ugants.abc import Application
 from ugants.io import load
 from ugants.tests import get_data_path

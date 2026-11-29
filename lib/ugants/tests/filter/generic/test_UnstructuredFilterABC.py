@@ -208,7 +208,7 @@ class TestFilterBadCallArgs:
 
         expected = (
             'ValueError(\'Input cube mesh "None" does not match '
-            r"""the original filter mesh, "<Mesh: \'example_mesh\'>".')"""
+            r"""the original filter mesh, "<MeshXY: \'example_mesh\'>".')"""
         )
         assert repr(error.value) == expected
 
@@ -238,8 +238,8 @@ class TestFilterBadCallArgs:
             filter_instance(other_mesh_cube)
 
         expected = (
-            r"""ValueError('Input cube mesh "<Mesh: \'other\'>" does not match """
-            r"""the original filter mesh, "<Mesh: \'example_mesh\'>".')"""
+            r"""ValueError('Input cube mesh "<MeshXY: \'other\'>" does not match """
+            r"""the original filter mesh, "<MeshXY: \'example_mesh\'>".')"""
         )
         assert repr(error.value) == expected
 
@@ -316,7 +316,7 @@ class TestFilterBadInnerResults:
 
         expected = (
             'ValueError("Inner-filter call returned a cube of a different mesh to the '
-            """input : <Mesh: 'other'> != <Mesh: 'example_mesh'>.")"""
+            """input : <MeshXY: 'other'> != <MeshXY: 'example_mesh'>.")"""
         )
         assert repr(error.value) == expected
 

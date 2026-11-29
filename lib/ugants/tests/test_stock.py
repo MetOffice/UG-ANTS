@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 import slam
 from iris.cube import Cube
-from iris.experimental.ugrid import Mesh
+from iris.mesh import MeshXY as Mesh
 
 import ugants.tests.stock
 

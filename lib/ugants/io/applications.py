@@ -7,7 +7,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from iris.experimental.ugrid import Mesh
+from iris.mesh import MeshXY as Mesh
 
 from ugants.abc import Application
 from ugants.io import save

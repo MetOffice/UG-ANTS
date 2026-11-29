@@ -11,7 +11,8 @@ from pathlib import Path
 import iris
 import iris.cube
 import iris.exceptions
-from iris.experimental.ugrid import PARSE_UGRID_ON_LOAD, Mesh, load_meshes
+from iris.mesh import MeshXY as Mesh
+from iris.mesh import load_meshes
 
 from ugants.utils.cube import is_ugrid
 
@@ -43,10 +44,9 @@ def ugrid(uris, constraints=None) -> iris.cube.CubeList:
         If a mesh has been removed from a cube during constrained load.
         This may be caused by constraining on an unstructured dimension.
     """
-    with PARSE_UGRID_ON_LOAD.context():
-        ugrid_cubelist = iris.load(
-            uris, constraints=constraints, callback=_check_for_non_ugrid
-        )
+    ugrid_cubelist = iris.load(
+        uris, constraints=constraints, callback=_check_for_non_ugrid
+    )
 
     if len(ugrid_cubelist) == 0:
         raise iris.exceptions.InvalidCubeError(
@@ -162,9 +162,7 @@ def cf(uris, **kwargs):
     return cubes
 
 
-def mesh(
-    uri: str | Path, mesh_name: str | None = None
-) -> iris.experimental.ugrid.mesh.Mesh:
+def mesh(uri: str | Path, mesh_name: str | None = None) -> Mesh:
     """Load a single mesh from a uri.
 
     If no mesh_name is given, the mesh_name is inferred from the file itself,
@@ -179,8 +177,8 @@ def mesh(
 
     Returns
     -------
-    iris.experimental.ugrid.mesh.Mesh
-        An iris Mesh as provided by :func:iris.experimental.ugrid.load_mesh
+    iris.mesh.MeshXY
+        An iris Mesh as provided by :func:iris.mesh.load_mesh
 
     Raises
     ------
@@ -208,7 +206,7 @@ def meshes(uris: str | Iterable[str], mesh_name: str | None = None) -> list[Mesh
 
     Returns
     -------
-    list[~iris.experimental.ugrid.Mesh]
+    list[~iris.mesh.MeshXY]
         A list of meshes loaded from the ``uris`` with ``mesh_name``, if provided.
 
     Raises
@@ -218,8 +216,7 @@ def meshes(uris: str | Iterable[str], mesh_name: str | None = None) -> list[Mesh
         ``mesh_name`` (if provided).
     """
     is_netcdf(uris)
-    with PARSE_UGRID_ON_LOAD.context():
-        mesh_dict = load_meshes(uris, mesh_name)
+    mesh_dict = load_meshes(uris, mesh_name)
 
     error_message = f"No meshes were found at {uris}"
     if mesh_name:

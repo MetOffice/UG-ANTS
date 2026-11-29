@@ -13,8 +13,9 @@ import os
 import warnings
 from pathlib import Path
 
-from iris.experimental.ugrid import Mesh, save_mesh
 from iris.fileformats.netcdf import save as save_netcdf
+from iris.mesh import MeshXY as Mesh
+from iris.mesh import save_mesh
 
 from ugants.exceptions import PROVISIONAL_WARNING_MESSAGE, ProvisionalWarning
 from ugants.utils.cube import (
@@ -92,14 +93,14 @@ def mesh(mesh: Mesh, filepath: str | Path, **save_kwargs):
 
     Parameters
     ----------
-    mesh : :class:`~iris.experimental.ugrid.Mesh`
+    mesh : :class:`~iris.mesh.MeshXY`
         A mesh to be saved.
     filepath : str or :class:`pathlib.Path`
         Creation path of a single netCDF file.
         Must have the extension ".nc".
     **save_kwargs : dict
         Any additional control keywords,
-        passed to :func:`iris.experimental.ugrid.save_mesh`.
+        passed to :func:`iris.mesh.save_mesh`.
     """
     if not isinstance(mesh, Mesh):
         raise TypeError(f"Expected mesh, got {type(mesh)}.")

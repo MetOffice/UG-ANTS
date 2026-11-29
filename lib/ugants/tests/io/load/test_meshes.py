@@ -5,7 +5,7 @@
 from unittest import mock
 
 import pytest
-from iris.experimental.ugrid import Mesh
+from iris.mesh import MeshXY as Mesh
 
 from ugants.io.load import meshes
 from ugants.tests import get_data_path
@@ -134,7 +134,7 @@ class TestFromFile:
 class TestUnpackDict:
     """Test that the dict returned from the iris load_meshes function is unpacked.
 
-    Mock the iris.experimental.ugrid.load_meshes function and return a dummy dictionary
+    Mock the iris.mesh.load_meshes function and return a dummy dictionary
     which maps each uri to a list of "meshes". Use integers as placeholders for actual
     mesh objects in these tests, since we are only testing the unpacking logic.
     """

@@ -250,7 +250,7 @@ def flood_fill(cube: Cube, seed_point: int, fill_value: float):
     The flood fill algorithm identifies a contiguous region, starting
     at the ``seed_point`` and extending outwards to neighbouring cells
     with the same data value as the seed point. Neighbours are identified
-    using the mesh's :obj:`~iris.experimental.ugrid.mesh.Mesh.face_face_connectivity`.
+    using the mesh's :obj:`~iris.mesh.MeshXY.face_face_connectivity`.
 
     Parameters
     ----------
@@ -278,7 +278,7 @@ def flood_fill(cube: Cube, seed_point: int, fill_value: float):
     ----
     There is no way to specify an extended neighbourhood in the same way as regular
     ANTS. Only immediate neighbours as identified by the cube's
-    :obj:`~iris.experimental.ugrid.mesh.Mesh.face_face_connectivity`
+    :obj:`~iris.mesh.MeshXY.face_face_connectivity`
     are considered, not diagonals.
 
     Wraparound is always enabled since there is no

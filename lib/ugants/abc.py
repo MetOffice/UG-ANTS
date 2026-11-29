@@ -12,7 +12,7 @@ from typing import Literal, get_args, get_origin
 
 import iris
 import iris.cube
-from iris.experimental.ugrid import Mesh
+from iris.mesh import MeshXY as Mesh
 
 from ugants.io import load, save
 
@@ -144,7 +144,7 @@ class Application(abc.ABC):
                                                 a positional command line argument
                                                 ``source_data``.
 
-        :class:`~iris.experimental.ugrid.Mesh`  Add command line arguments representing
+        :class:`~iris.mesh.MeshXY`              Add command line arguments representing
                                                 the path to the mesh file to be loaded
                                                 and the name of the mesh to extract.
                                                 The loaded mesh will be passed to the
@@ -255,7 +255,7 @@ class Application(abc.ABC):
         and adding the ``--`` prefix, e.g. the parameter name ``target_mesh`` becomes
         the command line option ``--target-mesh``.
 
-        If annotation is iris.experimental.ugrid.Mesh:
+        If annotation is iris.mesh.MeshXY:
           Add two required command line options: one representing the path to the mesh
           file, and one representing the name of the mesh to extract. The "mesh name"
           option is formatted by adding the ``-name`` suffix to the mesh path option.

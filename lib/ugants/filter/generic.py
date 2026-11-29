@@ -8,7 +8,7 @@
 import abc
 
 from iris.cube import Cube
-from iris.experimental.ugrid.mesh import Mesh
+from iris.mesh import MeshXY as Mesh
 
 
 class UnstructuredFilterABC(abc.ABC):
@@ -54,7 +54,7 @@ class UnstructuredFilterABC(abc.ABC):
         Parameters
         ----------
         cube : :class:`~iris.cube.Cube`
-            The Iris :class:`~iris.cube.Cube` or :class:`~iris.experimental.ugrid.Mesh`
+            The Iris :class:`~iris.cube.Cube` or :class:`~iris.mesh.MeshXY`
             defining the mesh, and location, which the operation operates on.
             Only its `.mesh` and `.location` are relevant to the filter operation.
 

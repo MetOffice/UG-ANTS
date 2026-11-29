@@ -15,8 +15,8 @@ from esmf_regrid.experimental.unstructured_scheme import (
     MeshToGridESMFRegridder,
 )
 from iris.cube import CubeList
-from iris.experimental.ugrid import PARSE_UGRID_ON_LOAD, Mesh
 from iris.fileformats.netcdf import save as save_netcdf
+from iris.mesh import MeshXY as Mesh
 
 from ugants.abc import Application
 from ugants.io import save
@@ -30,8 +30,7 @@ from ugants.utils.cube import prepare_for_save
 
 
 def _load_any_cubes(uri):
-    with PARSE_UGRID_ON_LOAD.context():
-        cubelist = iris.load(uri)
+    cubelist = iris.load(uri)
     return cubelist
 
 
@@ -124,7 +123,7 @@ class SplitMeshToGridByLatitude(Application):
     ----------
     source : :class:`~iris.cube.CubeList`
         The global UGrid source data to be split.
-    target : :class:`~iris.experimental.ugrid.Mesh`
+    target : :class:`~iris.mesh.MeshXY`
         The regular grid target to be split.
     number_of_bands : int
         Number of latitude bands to split by.

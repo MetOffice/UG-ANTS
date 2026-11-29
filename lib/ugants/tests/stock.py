@@ -29,7 +29,8 @@ import numpy as np
 import pyvista as pv
 from iris.coords import AuxCoord, DimCoord
 from iris.cube import Cube
-from iris.experimental.ugrid import Connectivity, Mesh
+from iris.mesh import Connectivity
+from iris.mesh import MeshXY as Mesh
 from iris.tests.stock.mesh import sample_mesh, sample_mesh_cube
 
 from ugants.utils.cube import mesh_to_cube
@@ -89,7 +90,7 @@ def cubedsphere_mesh(side_length) -> Mesh:
 
     Returns
     -------
-    :class:`iris.experimental.ugrid.Mesh`
+    :class:`iris.mesh.MeshXY`
         The cubed-sphere mesh
 
     Notes
@@ -201,7 +202,7 @@ def panel_mesh(side_length, centre_lat=0.0, centre_lon=0.0) -> Mesh:
 
     Returns
     -------
-    :class:`iris.experimental.ugrid.Mesh`
+    :class:`iris.mesh.MeshXY`
         The panel mesh.
 
     Notes
