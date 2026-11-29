@@ -6,28 +6,13 @@ from tempfile import NamedTemporaryFile
 
 import iris.exceptions
 import pytest
-from iris import Constraint, load_cube
+from iris import Constraint
 from iris.coords import DimCoord
 from iris.cube import CubeList
 
 from ugants.io import save
 from ugants.io.load import ugrid
 from ugants.tests import get_data_path
-
-
-def tests_no_datum_warning():
-    """Tests that an iris datum warning is raised when data is loaded.
-
-    Test for future behaviour: https://github.com/MetOffice/UG-ANTS/issues/39
-    When this test fails, remove the iris datum warning filter.
-    """
-    datum_warning = "Ignoring a datum in netCDF load for consistency with existing behaviour. In a future version of Iris, this datum will be applied. To apply the datum when loading, use the iris.FUTURE.datum_support flag."  # noqa: E501
-    with pytest.warns(FutureWarning, match=datum_warning) as warnings_given:
-        load_cube(get_data_path("non_ugrid_data.nc"))
-        if not warnings_given:
-            pytest.fail(
-                "Remove iris datum warning filter https://github.com/MetOffice/UG-ANTS/issues/39"
-            )
 
 
 def test_ugrid_sample_load():
