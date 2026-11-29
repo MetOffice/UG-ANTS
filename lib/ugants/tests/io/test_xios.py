@@ -124,7 +124,7 @@ class TestConvertToXIOS:
             "ugants.io.xios_command_line.ConvertToXIOS.apply_long_name_workaround"
         ) as mock_long_name_workaround:
             converter.run()
-        assert mock_long_name_workaround.called_once()
+        mock_long_name_workaround.assert_called_once()
 
     def test_run_calls_online_operation_workaround(self, cast_to_single):
         cube = ugants.tests.stock.mesh_cube()
@@ -133,7 +133,7 @@ class TestConvertToXIOS:
             "ugants.io.xios_command_line.ConvertToXIOS.apply_online_operation_workaround"
         ) as mock_online_operation_workaround:
             converter.run()
-        assert mock_online_operation_workaround.called_once()
+        mock_online_operation_workaround.assert_called_once()
 
     def test_run_calls_apply_dimension_order_workaround(self, cast_to_single):
         cube = ugants.tests.stock.mesh_cube()
@@ -142,7 +142,7 @@ class TestConvertToXIOS:
             "ugants.io.xios_command_line.ConvertToXIOS.apply_dimension_order_workaround"
         ) as mock_online_operation_workaround:
             converter.run()
-        assert mock_online_operation_workaround.called_once()
+        mock_online_operation_workaround.assert_called_once()
 
     def test_dimension_order_workaround_on_disk(
         self, cast_to_single, temporary_filepaths_function
