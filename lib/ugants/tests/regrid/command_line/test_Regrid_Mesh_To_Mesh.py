@@ -101,7 +101,8 @@ class TestRegridMeshToMeshCLI:
         actual_stderr = buffer.getvalue()
         expected_stderr = re.compile(
             "error: argument --horizontal-regrid-scheme: invalid choice: "
-            r"'invalid_scheme' \(choose from 'conservative', 'bilinear', 'nearest'\)"
+            r"'invalid_scheme' \(choose from '?conservative'?, '?bilinear'?, "
+            r"'?nearest'?\)"
         )
         assert expected_stderr.search(actual_stderr)
 

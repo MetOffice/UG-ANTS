@@ -121,7 +121,7 @@ $"""  # noqa: E501
         actual_stderr = buffer.getvalue()
         expected_stderr = re.compile(
             "error: argument --scheme: invalid choice: 'nearest' "
-            r"\(choose from 'conservative', 'bilinear'\)"
+            r"\(choose from '?conservative'?, '?bilinear'?\)"
         )
         assert expected_stderr.search(actual_stderr)
 
@@ -229,23 +229,24 @@ class TestAbstractMethods:
     def test_no_init_or_run_fails(self):
         with pytest.raises(
             TypeError,
-            match="Can't instantiate abstract class NoAbstractMethods with abstract "
-            "methods __init__, run",
+            match="Can't instantiate abstract class NoAbstractMethods without an "
+            "implementation for abstract methods '__init__', 'run'",
         ):
             NoAbstractMethods()
 
     def test_no_init_fails(self):
         with pytest.raises(
             TypeError,
-            match="Can't instantiate abstract class NoInit with abstract "
-            "method __init__",
+            match="Can't instantiate abstract class NoInit without an implementation "
+            "for abstract method '__init__'",
         ):
             NoInit()
 
     def test_no_run_fails(self):
         with pytest.raises(
             TypeError,
-            match="Can't instantiate abstract class NoRun with abstract method run",
+            match="Can't instantiate abstract class NoRun without an implementation "
+            "for abstract method 'run'",
         ):
             NoRun()
 

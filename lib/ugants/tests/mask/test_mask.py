@@ -83,7 +83,7 @@ class TestCLI:
         actual_stderr = buffer.getvalue()
         expected_stderr = re.compile(
             "error: argument --mask-type: invalid choice: "
-            r"'invalid_mask' \(choose from 'land', 'sea'\)"
+            r"'invalid_mask' \(choose from '?land'?, '?sea'?\)"
         )
         assert expected_stderr.search(actual_stderr)
 
