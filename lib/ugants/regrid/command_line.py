@@ -13,8 +13,9 @@ import numpy as np
 from esmf_regrid.experimental.io import load_regridder, save_regridder
 from esmf_regrid.experimental.unstructured_scheme import GridToMeshESMFRegridder
 from iris.cube import Cube, CubeList
-from iris.experimental.ugrid import Mesh, save_mesh
 from iris.fileformats.netcdf import save as save_netcdf
+from iris.mesh import MeshXY as Mesh
+from iris.mesh import save_mesh
 
 from ugants.abc import Application
 from ugants.io import save
@@ -37,7 +38,7 @@ class Regrid(Application):
     ----------
     source : :class:`iris.cube.CubeList`
         The regular gridded source data to be regridded.
-    target_mesh : :class:`iris.experimental.ugrid.Mesh`
+    target_mesh : :class:`iris.mesh.MeshXY`
         The UGrid target mesh.
     horizontal_regrid_scheme : :obj:`str`
         The horizontal regrid scheme to be used. Supported schemes are
@@ -149,7 +150,7 @@ def _validate_input_weights(
             "Tolerance value of input_weights does not match the value"
             " provided on command line."
         )
-    if regridder.method != horizontal_regrid_scheme:
+    if regridder.method != esmf_regrid.check_method(horizontal_regrid_scheme):
         raise ValueError(
             "Regrid scheme of input_weights does not match the scheme "
             "provided on command line."
@@ -238,7 +239,7 @@ class SplitGridToMeshByLatitude(Application):
     ----------
     source : :class:`~iris.cube.CubeList`
         The global, regular gridded source data to be split.
-    target_mesh : :class:`~iris.experimental.ugrid.Mesh`
+    target_mesh : :class:`~iris.mesh.MeshXY`
         The target mesh to be split.
     number_of_bands : int
         Number of latitude bands to split by.

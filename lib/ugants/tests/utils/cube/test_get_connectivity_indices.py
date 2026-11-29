@@ -2,7 +2,7 @@
 #
 # This file is part of UG-ANTS and is released under the BSD 3-Clause license.
 # See LICENSE.txt in the root of the repository for full licensing details.
-import iris.experimental.ugrid.mesh
+import iris.mesh
 from numpy.testing import assert_array_equal
 from ugants.tests.stock import cubedsphere_cube
 from ugants.utils.cube import get_connectivity_indices
@@ -68,7 +68,7 @@ def _reindex_zero_to_one(cube, cf_role):
     cube = cube.copy()
     old_connectivity = cube.mesh.connectivity(cf_role=cf_role)
     assert old_connectivity.start_index == 0
-    new_connectivity = iris.experimental.ugrid.mesh.Connectivity(
+    new_connectivity = iris.mesh.Connectivity(
         indices=old_connectivity.indices + 1, cf_role=cf_role, start_index=1
     )
     cube.mesh.remove_connectivities(old_connectivity)

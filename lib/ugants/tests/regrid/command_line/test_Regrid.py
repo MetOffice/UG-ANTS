@@ -13,6 +13,7 @@ from unittest.mock import MagicMock, call
 import iris
 import numpy as np
 import pytest
+from esmf_regrid import check_method
 from iris.cube import CubeList
 from iris.exceptions import ConstraintMismatchError
 
@@ -102,7 +103,8 @@ class TestCLI:
         actual_stderr = buffer.getvalue()
         expected_stderr = re.compile(
             "error: argument --horizontal-regrid-scheme: invalid choice: "
-            r"'invalid_scheme' \(choose from 'conservative', 'bilinear', 'nearest'\)"
+            r"'invalid_scheme' \(choose from '?conservative'?, '?bilinear'?, "
+            r"'?nearest'?\)"
         )
         assert expected_stderr.search(actual_stderr)
 
@@ -276,7 +278,7 @@ class TestWeightsCaching:
             # due to empty mock values.
             mock_regridder = MagicMock(spec=GridToMeshESMFRegridder)
             mock_regridder.mdtol = 0.0
-            mock_regridder.method = "nearest"
+            mock_regridder.method = check_method("nearest")
             mock_regridder.input_weights = input_gridded_to_mesh_weights_path
 
             app = Regrid(

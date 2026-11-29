@@ -12,6 +12,7 @@ from unittest import mock
 
 import iris.cube
 import pytest
+from esmf_regrid import check_method
 from esmf_regrid.experimental.unstructured_scheme import (
     MeshToGridESMFRegridder,
 )
@@ -106,7 +107,8 @@ class TestCLI:
         actual_stderr = buffer.getvalue()
         expected_stderr = re.compile(
             "error: argument --horizontal-regrid-scheme: invalid choice: "
-            r"'invalid_scheme' \(choose from 'conservative', 'bilinear', 'nearest'\)"
+            r"'invalid_scheme' \(choose from '?conservative'?, '?bilinear'?, "
+            r"'?nearest'?\)"
         )
         assert expected_stderr.search(actual_stderr)
 
@@ -237,7 +239,7 @@ class TestWeightsCaching:
             # due to empty mock values.
             mock_regridder = mock.MagicMock(spec=MeshToGridESMFRegridder)
             mock_regridder.mdtol = 0.0
-            mock_regridder.method = "conservative"
+            mock_regridder.method = check_method("conservative")
             mock_regridder.input_weights = input_weights
 
             app = MeshToGridRegrid(

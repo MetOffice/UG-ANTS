@@ -11,7 +11,8 @@ import iris
 import numpy as np
 from iris.coords import AuxCoord
 from iris.cube import Cube, CubeList
-from iris.experimental.ugrid import Connectivity, Mesh
+from iris.mesh import Connectivity
+from iris.mesh import MeshXY as Mesh
 
 from ugants.utils.cube import get_connectivity_indices
 
@@ -165,7 +166,7 @@ def reconstruct_mesh_cube(cube: Cube, mesh_dim: int):
 
     Note
     ----
-    The reconstructed mesh's :obj:`~iris.experimental.ugrid.Mesh.face_node_connectivity`
+    The reconstructed mesh's :obj:`~iris.mesh.MeshXY.face_node_connectivity`
     will be 0 indexed.
 
     Note
@@ -295,7 +296,7 @@ def cube_subset_latitude_bounds(mesh, coord, fraction=0.05):
 
     Parameters
     ----------
-    mesh :  :class:`iris.experimental.ugrid.Mesh`
+    mesh :  :class:`iris.mesh.MeshXY`
         The target mesh.
     coord :  :class:`iris.coords.Coord`
         The latitude coord.

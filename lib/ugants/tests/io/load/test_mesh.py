@@ -3,7 +3,7 @@
 # This file is part of UG-ANTS and is released under the BSD 3-Clause license.
 # See LICENSE.txt in the root of the repository for full licensing details.
 import pytest
-from iris.experimental.ugrid.mesh import Mesh
+from iris.mesh import MeshXY as Mesh
 
 from ugants.io.load import mesh
 from ugants.tests import get_data_path

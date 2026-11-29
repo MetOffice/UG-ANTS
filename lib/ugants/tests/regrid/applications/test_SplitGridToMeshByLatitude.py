@@ -10,7 +10,7 @@ import iris
 import numpy as np
 import pytest
 from iris.cube import Cube, CubeList
-from iris.experimental.ugrid import Mesh
+from iris.mesh import MeshXY as Mesh
 
 from ugants.io import load
 from ugants.regrid.command_line import SplitGridToMeshByLatitude

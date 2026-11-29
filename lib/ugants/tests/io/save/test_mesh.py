@@ -420,14 +420,20 @@ class TestFilepaths:
         filepath2 = temporary_filepaths_function(suffix="*.nc")
         assert filepath1 != filepath2
         multiple_paths = [filepath1, filepath2]
-        message = "expected str, bytes or os.PathLike object, not list"
+        message = (
+            "argument should be a str or an os.PathLike object where __fspath__ "
+            "returns a str, not 'list'"
+        )
         with pytest.raises(TypeError, match=message):
             save_mesh(testmesh, multiple_paths)
 
     def test_unpathlike__fails(self):
         # Effectively, the same error as list-of-paths.
         testmesh = sample_mesh()
-        message = "expected str, bytes or os.PathLike object, not NoneType"
+        message = (
+            "argument should be a str or an os.PathLike object where __fspath__ "
+            "returns a str, not 'NoneType'"
+        )
         with pytest.raises(TypeError, match=message):
             save_mesh(testmesh, None)
 

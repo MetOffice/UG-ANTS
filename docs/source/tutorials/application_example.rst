@@ -25,7 +25,7 @@ A user defined application is created by subclassing the
 
     # example_application.py
     from iris.cube import CubeList
-    from iris.experimental.ugrid import Mesh
+    from iris.mesh import MeshXY as Mesh
     from typing import Literal
 
     class UserDefinedApplication(Application):
@@ -136,7 +136,7 @@ The above python script is then run as follows:
 
 An application can be also instantiated and run using the API. Using the above
 application class, and assuming a :class:`~iris.cube.CubeList` ``source`` and a
-:class:`~iris.experimental.ugrid.Mesh` ``mesh`` have already been loaded, the
+:class:`~iris.mesh.MeshXY` ``mesh`` have already been loaded, the
 application is instantiated and run as follows:
 
 .. code-block:: python

@@ -15,7 +15,7 @@ import dask
 import iris.cube
 import numpy as np
 from iris.cube import Cube
-from iris.experimental.ugrid import Mesh
+from iris.mesh import MeshXY as Mesh
 
 from ugants.exceptions import PROVISIONAL_WARNING_MESSAGE, ProvisionalWarning
 
@@ -406,7 +406,7 @@ def mesh_to_cube(mesh: Mesh, data=None, dtype=np.float64) -> Cube:
 
     Parameters
     ----------
-    mesh: iris.experimental.ugrid.Mesh
+    mesh: iris.mesh.MeshXY
         The mesh onto which the data will be located
     data: :class:`numpy.ndarray`, optional
         Optional data payload to attach to the cube. If not provided, synthetic

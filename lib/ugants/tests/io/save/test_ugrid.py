@@ -617,7 +617,10 @@ class TestFilepaths:
         multiple_paths = [filepath1, filepath2]
         with pytest.raises(TypeError) as error:
             save_ugrid(testcube, multiple_paths)
-        message = "expected str, bytes or os.PathLike object, not list"
+        message = (
+            "argument should be a str or an os.PathLike object where __fspath__ "
+            "returns a str, not 'list'"
+        )
         assert str(error.value) == message
 
     def test_unpathlike__fails(self, temporary_filepaths_function):
@@ -625,7 +628,10 @@ class TestFilepaths:
         testcube = sample_mesh_cube()
         with pytest.raises(TypeError) as error:
             save_ugrid(testcube, None)
-        message = "expected str, bytes or os.PathLike object, not NoneType"
+        message = (
+            "argument should be a str or an os.PathLike object where __fspath__ "
+            "returns a str, not 'NoneType'"
+        )
         assert str(error.value) == message
 
 

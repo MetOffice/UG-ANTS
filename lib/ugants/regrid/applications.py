@@ -10,13 +10,14 @@ from typing import Literal
 
 import iris
 import iris.fileformats.netcdf
+from esmf_regrid import check_method
 from esmf_regrid.experimental.io import load_regridder, save_regridder
 from esmf_regrid.experimental.unstructured_scheme import (
     MeshToGridESMFRegridder,
 )
 from iris.cube import CubeList
-from iris.experimental.ugrid import PARSE_UGRID_ON_LOAD, Mesh
 from iris.fileformats.netcdf import save as save_netcdf
+from iris.mesh import MeshXY as Mesh
 
 from ugants.abc import Application
 from ugants.io import save
@@ -30,8 +31,7 @@ from ugants.utils.cube import prepare_for_save
 
 
 def _load_any_cubes(uri):
-    with PARSE_UGRID_ON_LOAD.context():
-        cubelist = iris.load(uri)
+    cubelist = iris.load(uri)
     return cubelist
 
 
@@ -94,7 +94,7 @@ class MeshToGridRegrid(Application):
 
         if self.input_weights:
             regridder = load_regridder(Path(self.input_weights))
-            if regridder.method != self.horizontal_regrid_scheme:
+            if regridder.method != check_method(self.horizontal_regrid_scheme):
                 raise ValueError(
                     "Regrid scheme of input_weights does not match the scheme "
                     "provided on command line."
@@ -124,7 +124,7 @@ class SplitMeshToGridByLatitude(Application):
     ----------
     source : :class:`~iris.cube.CubeList`
         The global UGrid source data to be split.
-    target : :class:`~iris.experimental.ugrid.Mesh`
+    target : :class:`~iris.mesh.MeshXY`
         The regular grid target to be split.
     number_of_bands : int
         Number of latitude bands to split by.

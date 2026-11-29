@@ -7,7 +7,8 @@
 import numpy as np
 import pyvista as pv
 from iris.coords import AuxCoord
-from iris.experimental.ugrid import Connectivity, Mesh
+from iris.mesh import Connectivity
+from iris.mesh import MeshXY as Mesh
 
 
 def _polydata_to_mesh(polydata: pv.PolyData):

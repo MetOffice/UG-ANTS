@@ -6,7 +6,8 @@ import numpy as np
 import pytest
 from iris.coords import AuxCoord
 from iris.cube import CubeList
-from iris.experimental.ugrid.mesh import Connectivity, Mesh
+from iris.mesh import Connectivity
+from iris.mesh import MeshXY as Mesh
 from numpy import ndarray
 from numpy.ma import MaskedArray, is_masked, masked, masked_array, masked_less
 

@@ -4,6 +4,7 @@
 # See LICENSE.txt in the root of the repository for full licensing details.
 """Tests for the :class:`ugants.analysis.fill.FillABC` class."""
 
+import re
 from unittest import mock
 
 import numpy as np
@@ -68,7 +69,10 @@ class TestValidateTargetMask:
         """Test that a ValueError is raised if a value other than 0 or 1 is in target mask."""  # noqa: E501
         sample_target_mask.data[0] = 2
         with pytest.raises(
-            ValueError, match="Unexpected values in target mask, got {0, 2}."
+            ValueError,
+            match=re.escape(
+                "Unexpected values in target mask, got {np.int64(0), np.int64(2)}."
+            ),
         ):
             DummyConcreteFill(sample_data, sample_target_mask)
 
