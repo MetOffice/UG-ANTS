@@ -150,7 +150,7 @@ def _validate_input_weights(
             "Tolerance value of input_weights does not match the value"
             " provided on command line."
         )
-    if regridder.method != horizontal_regrid_scheme:
+    if regridder.method != esmf_regrid.check_method(horizontal_regrid_scheme):
         raise ValueError(
             "Regrid scheme of input_weights does not match the scheme "
             "provided on command line."

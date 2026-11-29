@@ -10,6 +10,7 @@ from typing import Literal
 
 import iris
 import iris.fileformats.netcdf
+from esmf_regrid import check_method
 from esmf_regrid.experimental.io import load_regridder, save_regridder
 from esmf_regrid.experimental.unstructured_scheme import (
     MeshToGridESMFRegridder,
@@ -93,7 +94,7 @@ class MeshToGridRegrid(Application):
 
         if self.input_weights:
             regridder = load_regridder(Path(self.input_weights))
-            if regridder.method != self.horizontal_regrid_scheme:
+            if regridder.method != check_method(self.horizontal_regrid_scheme):
                 raise ValueError(
                     "Regrid scheme of input_weights does not match the scheme "
                     "provided on command line."
