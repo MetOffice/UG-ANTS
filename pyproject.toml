@@ -100,8 +100,6 @@ filterwarnings = [
     'error',
     # Ignore warning raised when UG-ANTS is not installed into an environment
     'ignore:No package metadata was found for UG-ANTS. UG-ANTS version set to .*. Consider installing UG-ANTS into your environment. See the installation instructions in the documentation for more details.:UserWarning',
-    # Deprecation warning from esmpy - fixed in later versions. https://github.com/MetOffice/UG-ANTS/issues/46
-    'ignore:Implicit None on return values is deprecated and will raise KeyErrors.:DeprecationWarning:esmpy',
     # Ignore the provisional warning given by ugants within unittests.
     'ignore:The results output by UG-ANTS are provisional and subject to change.::ugants',
     # Other warnings - iris:
