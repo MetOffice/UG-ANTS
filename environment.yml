@@ -4,24 +4,24 @@ channels:
 dependencies:
   - black
   - cftime
-  - dask=2023.11.0
-  - esmf=8.4.2=mpi_mpich_h2a0de38_103
-  - esmpy=8.4.2
+  - dask=2026.11.0
+  - esmf=8.9.1=mpi_mpich_*
+  - esmpy=8.9.1
   - f90nml
   - filelock
   - flake8
   - gdal
   - geovista
-  - geovista-slam
+  - geovista-slam=0.1.3  # Transform.from_ugrid is broken in 0.1.4
   - importlib-metadata=7.1.0
-  - iris-esmf-regrid=0.9
+  - iris-esmf-regrid=0.16
   - iris-sample-data
-  - iris=3.9
+  - iris=3.16
   - isort
   - mo_pack
   - nccmp
   - numba
-  - numpy=1.26.0
+  - numpy=2.5
   - pre-commit
   - pydata-sphinx-theme
   - pyflakes
@@ -32,11 +32,11 @@ dependencies:
   - python-stratify
 # Updates to python version should have a corresponding update to the
 # `pyproject.yml` file:
-  - python=3.10.13
+  - python=3.12
   - ruff
   - sphinx
   - sphinx-argparse
   - sphinx-copybutton
   - sphinx-sitemap
   - tabulate
-  - vtk=*=qt_*  # required for geovista on Met Office systems
+  - vtk  # required for geovista on Met Office systems (vtk >=9.4 is built with Qt by default)
