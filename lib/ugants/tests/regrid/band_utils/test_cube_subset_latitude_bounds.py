@@ -84,7 +84,8 @@ class TestLatitudeSubsetBounds:
         with pytest.raises(
             ValueError,
             match=re.escape(
-                "Coord bounds (-45.0, 45.0) do not enclose mesh bounds (0.0, 90.0)."
+                "Coord bounds (np.float64(-45.0), np.float64(45.0)) do not enclose "
+                "mesh bounds (np.float64(0.0), np.float64(90.0))."
             ),
         ):
             cube_subset_latitude_bounds(mesh, coord, fraction=0.0)
