@@ -274,6 +274,9 @@ def error_if_mesh(cube, filename):
     """
     if hasattr(cube, "attributes"):
         cf_role = cube.attributes.get("cf_role", None)
+        # Iris >= 3.10 always parses UGRID, so the mesh is attached to the cube.
+        if getattr(cube, "mesh", None) is not None:
+            cf_role = cube.mesh.cf_role
         if cf_role == "mesh_topology":
             message = (
                 f"Cannot load input file '{filename!s}' as 'cf_role' is '{cf_role}'"
