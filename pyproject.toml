@@ -114,6 +114,11 @@ filterwarnings = [
     "ignore:Coordinate 'latitude' is not bounded, guessing contiguous bounds.::iris",
     # If cubes have different history in a cubelist they are added as a data attribute rather than global.
     "ignore:'history' is being added as CF data variable attribute, but 'history' should only be a CF global attribute.::iris",
-    'ignore:numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject:RuntimeWarning'
+    'ignore:numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject:RuntimeWarning',
+    # Deprecations raised when importing iris.tests (IrisTest, GraphicsTest, ...).
+    'ignore::iris._deprecation.IrisDeprecation:iris.tests',
+    # esmf_regrid.experimental.io (save/load_regridder) imports this deprecated module, and the
+    # Mesh/Grid regridder classes it saves and loads have no non-experimental equivalent yet.
+    'ignore:esmf_regrid.experimental.unstructured_scheme has been deprecated:DeprecationWarning',
 
 ]
