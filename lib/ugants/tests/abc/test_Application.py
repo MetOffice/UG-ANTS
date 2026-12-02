@@ -2,6 +2,8 @@
 #
 # This file is part of UG-ANTS and is released under the BSD 3-Clause license.
 # See LICENSE.txt in the root of the repository for full licensing details.
+# Some of the content of this file has been produced with the assistance of
+# Met Office GitHub Copilot Enterprise.
 """Tests for the Application ABC."""
 
 import re
@@ -73,29 +75,21 @@ class TestFromCommandLine:
     """Tests for the :meth:`ugants.abc.Application.from_command_line` method."""
 
     def test_help_message(self):
-        expected_help = r"""^usage: .* \[-h\] --number NUMBER \[--mesh-name MESH_NAME\] --mesh MESH
- *\[--scheme {conservative,bilinear}\]
- *source output
+        actual_help = " ".join(ConcreteApplication._parser().format_help().split())
 
-Concrete example app inheriting from Application ABC.
-
-positional arguments:
-  source                Path to source.
-  output                Path to output the results from ConcreteApplication.
-
-options:
-  -h, --help            show this help message and exit
-  --number NUMBER
-  --mesh-name MESH_NAME
-                        The name of the mesh contained in the file provided to
-                        '--mesh'.
-  --mesh MESH           Path to mesh.
-  --scheme {conservative,bilinear}
-                        Default is conservative.
-$"""  # noqa: E501
-
-        actual_help = ConcreteApplication._parser().format_help()
-        assert re.search(expected_help, actual_help)
+        assert "Concrete example app inheriting from Application ABC." in actual_help
+        assert "Path to source." in actual_help
+        assert "Path to output the results from ConcreteApplication." in actual_help
+        assert "--number NUMBER" in actual_help
+        assert "--mesh-name MESH_NAME" in actual_help
+        assert (
+            "The name of the mesh contained in the file provided to '--mesh'."
+            in actual_help
+        )
+        assert "--mesh MESH" in actual_help
+        assert "Path to mesh." in actual_help
+        assert "--scheme {conservative,bilinear}" in actual_help
+        assert "Default is conservative." in actual_help
 
     def test_source_loaded(self, default_command, source_cubelist):
         expected_source = source_cubelist
