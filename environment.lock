@@ -34,15 +34,12 @@ beautifulsoup4=4.12.3=pyha770c72_0
 black=24.4.2=py310hff52083_0
 blosc=1.21.5=hc2324a3_1
 bokeh=3.4.1=pyhd8ed1ab_0
-brotli=1.1.0=hd590300_1
-brotli-bin=1.1.0=hd590300_1
-brotli-python=1.1.0=py310hc6cd4ac_1
 bzip2=1.0.8=hd590300_5
 c-ares=1.28.1=hd590300_0
-ca-certificates=2025.11.12=hbd8a1cb_0
+ca-certificates=2024.12.14=hbcca054_0
 cairo=1.18.0=h3faef2a_0
 cartopy=0.23.0=py310hf9f9076_1
-certifi=2025.11.12=pyhd8ed1ab_0
+certifi=2024.12.14=pyhd8ed1ab_0
 cf-units=3.2.0=py310h1f7b6fc_4
 cffi=1.16.0=py310h2fee648_0
 cfgv=3.3.1=pyhd8ed1ab_0
@@ -155,9 +152,6 @@ libasprintf-devel=0.22.5=h661eb56_2
 libass=0.17.1=h8fe9dca_1
 libblas=3.9.0=22_linux64_openblas
 libboost-headers=1.85.0=ha770c72_1
-libbrotlicommon=1.1.0=hd590300_1
-libbrotlidec=1.1.0=hd590300_1
-libbrotlienc=1.1.0=hd590300_1
 libcap=2.69=h0f662aa_0
 libcblas=3.9.0=22_linux64_openblas
 libclang=15.0.7=default_h127d8a8_5
@@ -339,8 +333,7 @@ ruff=0.4.4=py310h9065425_0
 s2n=1.4.12=h06160fa_0
 scipy=1.13.0=py310h93e2701_1
 scooby=0.10.0=pyhd8ed1ab_0
-setuptools=80.9.0=pyhff2d567_0
-setuptools-scm=9.2.2=pyhd8ed1ab_0
+setuptools=75.8.0=pyhff2d567_0
 shapely=2.0.4=py310hec8f0c1_1
 six=1.16.0=pyh6c4a22f_0
 snappy=1.2.0=hdb0a2a9_1
