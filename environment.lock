@@ -1,6 +1,7 @@
 # This file may be used to create an environment using:
 # $ conda create --name <env> --file <this file>
 # platform: linux-64
+# created-by: conda 26.9.4
 _openmp_mutex=4.5=20_gnu
 _python_abi3_support=1.0=hd8ed1ab_3
 accessible-pygments=0.0.5=pyhd8ed1ab_1
@@ -32,7 +33,7 @@ azure-storage-common-cpp=12.10.0=hebae86a_2
 azure-storage-files-datalake-cpp=12.12.0=h8b27e44_3
 babel=2.18.0=pyhcf101f3_1
 beautifulsoup4=4.15.0=pyha770c72_0
-black=26.5.1=pyha5154f8_0
+black=24.10.0=py310hff52083_0
 blosc=1.21.7=h3f4a69f_0
 bokeh=3.9.2=pyhd8ed1ab_0
 brotli=1.1.1=h505cf86_0
@@ -350,7 +351,7 @@ rdma-core=66.0=h7b4f2e6_0
 re2=2025.11.05=h5301d42_0
 readline=8.3=hd6e31c0_1
 requests=2.34.2=pyhcf101f3_0
-ruff=0.17.6=hf19af3b_0
+ruff=0.4.10=py310h9065425_0
 s2n=1.5.26=h5ac9029_0
 scipy=1.15.2=py310h1d65ade_0
 scooby=0.11.2=pyhd8ed1ab_0
