@@ -18,6 +18,8 @@ jobs:
         runs-on: ubuntu-24.04
         env:
             PYTHONFAULTHANDLER: "1"
+            # Avoid RDMA devices exposed by hosted runners but unusable by UCX.
+            UCX_TLS: "tcp,self"
         steps:
             - name: Checkout
               uses: actions/checkout@v4
