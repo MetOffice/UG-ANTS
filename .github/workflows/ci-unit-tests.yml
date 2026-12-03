@@ -16,8 +16,6 @@ jobs:
     pytest:
         name: Run unit tests
         runs-on: ubuntu-24.04
-        env:
-            PYTHONFAULTHANDLER: "1"
         steps:
             - name: Checkout
               uses: actions/checkout@v4
@@ -33,14 +31,6 @@ jobs:
               run: pip install .
               shell: micromamba-shell {0}
 
-            - name: Run isolated weights caching test
-              id: isolated_test
-              run: >-
-                  python -m pytest --verbose -s
-                  lib/ugants/tests/regrid/applications/test_MeshToGridRegrid.py::TestWeightsCaching::test_save_regridder_called
-              shell: micromamba-shell {0}
-
             - name: Run pytest
-              if: ${{ !cancelled() && (steps.isolated_test.outcome == 'success' || steps.isolated_test.outcome == 'failure') }}
-              run: python -m pytest --verbose -s
+              run: pytest --verbose
               shell: micromamba-shell {0}

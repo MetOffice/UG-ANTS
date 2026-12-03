@@ -1,7 +1,8 @@
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
-  - black=24.10.0
+  - black
   - cftime
   - dask=2023.11.0
   - esmf=8.4.2=mpi_mpich_h2a0de38_103
@@ -18,8 +19,6 @@ dependencies:
   - iris=3.9
   - isort
   - mo_pack
-  # Keep MPI/UCX/RDMA on the known-working CI builds.
-  - mpich=4.2.1=h846660c_100
   - nccmp
   - numba
   - numpy=1.26.0
@@ -34,12 +33,10 @@ dependencies:
 # Updates to python version should have a corresponding update to the
 # `pyproject.yml` file:
   - python=3.10.13
-  - rdma-core=51.0=hd3aeb46_0
-  - ruff=0.4.10
+  - ruff
   - sphinx
   - sphinx-argparse
   - sphinx-copybutton
   - sphinx-sitemap
   - tabulate
-  - ucx=1.15.0=ha691c75_8
   - vtk=*=qt_*  # required for geovista on Met Office systems
