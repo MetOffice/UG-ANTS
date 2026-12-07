@@ -24,9 +24,12 @@ A user defined application is created by subclassing the
 .. code-block:: python
 
     # example_application.py
+    from typing import Literal
+
     from iris.cube import CubeList
     from iris.experimental.ugrid import Mesh
-    from typing import Literal
+    from ugants.abc import Application
+
 
     class UserDefinedApplication(Application):
         '''An example user-defined application inheriting from the Application ABC.
