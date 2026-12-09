@@ -246,7 +246,8 @@ class TestDummyRegularMesh3x2:
     )
 
     @pytest.mark.parametrize(
-        ("face_index", "expected_nodes"), enumerate(expected_face_node_connectivity)
+        ("face_index", "expected_nodes"),
+        list(enumerate(expected_face_node_connectivity)),
     )
     def test_face_node_connectivity(self, face_index, expected_nodes):
         actual_connected_nodes = set(self.face_node_indices[face_index])
@@ -305,7 +306,8 @@ class TestDummyRegularMesh2x3:
     )
 
     @pytest.mark.parametrize(
-        ("face_index", "expected_nodes"), enumerate(expected_face_node_connectivity)
+        ("face_index", "expected_nodes"),
+        list(enumerate(expected_face_node_connectivity)),
     )
     def test_face_node_connectivity(self, face_index, expected_nodes):
         actual_connected_nodes = set(self.face_node_indices[face_index])
